@@ -1,0 +1,1181 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#081321">
+
+<title>DOTLAB ADMIN</title>
+
+<style>
+
+:root{
+
+  --bg:#081321;
+
+  --panel:#101f31;
+
+  --panel2:#14263b;
+
+  --line:#263b53;
+
+  --text:#edf5ff;
+
+  --muted:#91a5bd;
+
+  --blue:#4d9dff;
+
+  --cyan:#48d9e8;
+
+  --green:#42d69b;
+
+  --red:#ff687c;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+
+.app{min-height:100vh}
+
+.sidebar{
+
+  position:fixed;
+
+  top:0;left:0;bottom:0;
+
+  width:245px;
+
+  background:#0b1929;
+
+  border-right:1px solid var(--line);
+
+  padding:25px 17px;
+
+  z-index:5;
+
+}
+
+.logo{
+
+  font-size:25px;
+
+  font-weight:900;
+
+  letter-spacing:2px;
+
+}
+
+.logo span{color:var(--cyan)}
+
+.logo-sub{
+
+  color:var(--muted);
+
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  margin-top:5px;
+
+}
+
+.admin-label{
+
+  margin-top:30px;
+
+  padding:10px;
+
+  background:#132941;
+
+  border:1px solid #254563;
+
+  border-radius:10px;
+
+  color:#83c4ff;
+
+  font-size:11px;
+
+  letter-spacing:1px;
+
+}
+
+.nav-title{
+
+  color:#647e99;
+
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  margin:28px 10px 10px;
+
+}
+
+.nav button{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  width:100%;
+
+  padding:13px 12px;
+
+  margin:4px 0;
+
+  border:0;
+
+  border-radius:9px;
+
+  background:transparent;
+
+  color:#a9bbd0;
+
+  text-align:left;
+
+  font-size:13px;
+
+}
+
+.nav button:hover,.nav button.active{
+
+  background:#17304b;
+
+  color:white;
+
+}
+
+.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+
+.nav-icon{width:21px;text-align:center;font-size:17px}
+
+.sidebar-bottom{
+
+  position:absolute;
+
+  bottom:22px;
+
+  left:17px;
+
+  right:17px;
+
+  border-top:1px solid var(--line);
+
+  padding-top:15px;
+
+}
+
+.main{
+
+  margin-left:245px;
+
+  min-height:100vh;
+
+}
+
+.topbar{
+
+  height:75px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:0 32px;
+
+  border-bottom:1px solid var(--line);
+
+  background:#0a1726;
+
+}
+
+.top-title{font-weight:700;font-size:15px}
+
+.top-right{display:flex;align-items:center;gap:13px}
+
+.lang{
+
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  color:var(--text);
+
+  padding:8px 11px;
+
+  border-radius:8px;
+
+}
+
+.admin-chip{
+
+  padding:8px 12px;
+
+  border:1px solid #28516b;
+
+  border-radius:20px;
+
+  color:#85d9ef;
+
+  font-size:11px;
+
+}
+
+.content{padding:32px;max-width:1300px;margin:auto}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.eyebrow{
+
+  color:var(--cyan);
+
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  font-weight:700;
+
+}
+
+h1{font-size:28px;margin:9px 0}
+
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:repeat(4,1fr);
+
+  gap:15px;
+
+  margin:28px 0;
+
+}
+
+.stat{
+
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  border-radius:13px;
+
+  padding:19px;
+
+}
+
+.stat-label{font-size:11px;color:var(--muted)}
+
+.stat-value{font-size:27px;font-weight:800;margin-top:13px}
+
+.stat-note{font-size:10px;color:#6f8ba8;margin-top:5px}
+
+.panel{
+
+  background:var(--panel);
+
+  border:1px solid var(--line);
+
+  border-radius:13px;
+
+  padding:21px;
+
+  margin-top:18px;
+
+}
+
+.panel-head{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  margin-bottom:18px;
+
+}
+
+.panel-title{font-weight:750;font-size:15px}
+
+.panel-desc{color:var(--muted);font-size:11px;margin-top:5px}
+
+.btn{
+
+  border:1px solid var(--line);
+
+  color:var(--text);
+
+  background:#192d44;
+
+  padding:10px 14px;
+
+  border-radius:8px;
+
+  font-size:12px;
+
+  font-weight:650;
+
+}
+
+.btn:hover{filter:brightness(1.2)}
+
+.btn-primary{
+
+  background:linear-gradient(120deg,#287ee8,#3478cf);
+
+  border:0;
+
+  color:white;
+
+}
+
+.btn-danger{background:#46212d;border-color:#703345;color:#ff9ba8}
+
+.btn-small{padding:7px 10px;font-size:11px}
+
+.quick-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:12px;
+
+}
+
+.quick{
+
+  text-align:left;
+
+  padding:17px;
+
+  background:var(--panel2);
+
+  border:1px solid var(--line);
+
+  border-radius:11px;
+
+  color:var(--text);
+
+}
+
+.quick:hover{border-color:var(--blue)}
+
+.quick-icon{font-size:23px;margin-bottom:13px}
+
+.quick strong{display:block;font-size:13px}
+
+.quick small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+
+th{
+
+  text-align:left;
+
+  padding:12px 10px;
+
+  color:#8198b2;
+
+  font-weight:600;
+
+  border-bottom:1px solid var(--line);
+
+  white-space:nowrap;
+
+}
+
+td{
+
+  padding:14px 10px;
+
+  border-bottom:1px solid #203247;
+
+  vertical-align:middle;
+
+}
+
+.game-name{font-weight:700}
+
+.game-file{color:var(--muted);font-size:10px;margin-top:5px}
+
+.status{
+
+  display:inline-block;
+
+  padding:5px 9px;
+
+  border-radius:20px;
+
+  font-size:10px;
+
+  font-weight:700;
+
+}
+
+.status.on{background:#123b32;color:#65e5b5}
+
+.status.off{background:#3b3040;color:#d2a6e7}
+
+.empty{
+
+  text-align:center;
+
+  padding:35px 10px;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+}
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:17px;
+
+}
+
+.field{display:flex;flex-direction:column;gap:8px}
+
+.field.full{grid-column:1/-1}
+
+.field label{font-size:11px;color:#a8bad0}
+
+.field input,.field textarea,.field select{
+
+  width:100%;
+
+  background:#0a1929;
+
+  border:1px solid var(--line);
+
+  border-radius:8px;
+
+  color:var(--text);
+
+  padding:12px;
+
+  outline:none;
+
+}
+
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+
+.field textarea{min-height:90px;resize:vertical}
+
+.hint{font-size:10px;color:#7189a4;line-height:1.6}
+
+.form-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+.notice{
+
+  padding:13px 15px;
+
+  border:1px solid #34516e;
+
+  background:#112840;
+
+  color:#a9d7ff;
+
+  border-radius:9px;
+
+  font-size:11px;
+
+  line-height:1.7;
+
+  margin-bottom:17px;
+
+}
+
+.mobile-menu{display:none}
+
+.toast{
+
+  position:fixed;
+
+  bottom:25px;
+
+  left:50%;
+
+  transform:translateX(-50%);
+
+  background:#173c38;
+
+  color:#a5ffdc;
+
+  border:1px solid #327968;
+
+  padding:12px 18px;
+
+  border-radius:9px;
+
+  font-size:12px;
+
+  z-index:20;
+
+  display:none;
+
+}
+
+.toast.show{display:block}
+
+@media(max-width:900px){
+
+  .sidebar{width:205px}
+
+  .main{margin-left:205px}
+
+  .stats{grid-template-columns:repeat(2,1fr)}
+
+  .quick-grid{grid-template-columns:1fr 1fr}
+
+  .content{padding:23px}
+
+  .topbar{padding:0 22px}
+
+}
+
+@media(max-width:650px){
+
+  .sidebar{
+
+    display:none;
+
+    width:260px;
+
+    box-shadow:20px 0 50px #0009;
+
+  }
+
+  .sidebar.open{display:block}
+
+  .main{margin-left:0}
+
+  .topbar{height:65px;padding:0 15px}
+
+  .mobile-menu{display:block}
+
+  .top-title{font-size:13px}
+
+  .admin-chip{display:none}
+
+  .content{padding:22px 15px}
+
+  h1{font-size:24px}
+
+  .stats{gap:9px}
+
+  .stat{padding:14px}
+
+  .stat-value{font-size:23px}
+
+  .quick-grid{grid-template-columns:1fr 1fr}
+
+  .panel{padding:15px}
+
+  .table-wrap{overflow-x:auto}
+
+  table{min-width:560px}
+
+  .form-grid{grid-template-columns:1fr}
+
+  .field.full{grid-column:auto}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">DOT<span>LAB</span></div>
+
+  <div class="logo-sub">ADMINISTRATION SYSTEM</div>
+
+  <div class="admin-label">◆ ADMIN CONTROL PANEL</div>
+
+  <div class="nav-title" data-ja="メインメニュー" data-en="MAIN MENU">メインメニュー</div>
+
+  <nav class="nav">
+
+    <button class="active" data-page="dashboard"><span class="nav-icon">▦</span><span data-ja="ダッシュボード" data-en="Dashboard">ダッシュボード</span></button>
+
+    <button data-page="games"><span class="nav-icon">🎮</span><span data-ja="ゲーム管理" data-en="Games">ゲーム管理</span></button>
+
+    <button data-page="add"><span class="nav-icon">＋</span><span data-ja="ゲーム追加" data-en="Add Game">ゲーム追加</span></button>
+
+  </nav>
+
+  <div class="nav-title" data-ja="コミュニティ" data-en="COMMUNITY">コミュニティ</div>
+
+  <nav class="nav">
+
+    <button data-page="ranking"><span class="nav-icon">🏆</span><span data-ja="ランキング管理" data-en="Rankings">ランキング管理</span></button>
+
+    <button data-page="reports"><span class="nav-icon">⚑</span><span data-ja="通報管理" data-en="Reports">通報管理</span></button>
+
+  </nav>
+
+  <div class="nav-title" data-ja="システム" data-en="SYSTEM">システム</div>
+
+  <nav class="nav">
+
+    <button data-page="settings"><span class="nav-icon">⚙</span><span data-ja="設定" data-en="Settings">設定</span></button>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div style="font-size:11px;font-weight:700">DOTLAB ADMIN</div>
+
+    <div style="font-size:10px;color:#7189a4;margin-top:5px">CONTROL PANEL v1.0</div>
+
+  </div>
+
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:13px">
+
+      <button class="btn mobile-menu" id="menuBtn">☰</button>
+
+      <div class="top-title" id="topTitle">ダッシュボード</div>
+
+    </div>
+
+    <div class="top-right">
+
+      <select class="lang" id="language">
+
+        <option value="ja">日本語</option>
+
+        <option value="en">English</option>
+
+      </select>
+
+      <div class="admin-chip">◆ ADMIN</div>
+
+    </div>
+
+  </header>
+
+  <div class="content">
+
+    <section class="page active" id="page-dashboard">
+
+      <div class="eyebrow">OVERVIEW / 01</div>
+
+      <h1 data-ja="ダッシュボード" data-en="Dashboard">ダッシュボード</h1>
+
+      <p class="subtitle" data-ja="DOTLABの状態を確認できます。管理者コントロールパネルへようこそ。" data-en="Monitor your DOTLAB platform. Welcome to your control panel.">DOTLABの状態を確認できます。管理者コントロールパネルへようこそ。</p>
+
+      <div class="stats">
+
+        <div class="stat"><div class="stat-label" data-ja="登録ゲーム数" data-en="TOTAL GAMES">登録ゲーム数</div><div class="stat-value" id="statGames">0</div><div class="stat-note">GAMES REGISTERED</div></div>
+
+        <div class="stat"><div class="stat-label" data-ja="公開中" data-en="PUBLISHED">公開中</div><div class="stat-value" id="statPublished">0</div><div class="stat-note">PUBLISHED GAMES</div></div>
+
+        <div class="stat"><div class="stat-label" data-ja="非公開" data-en="UNPUBLISHED">非公開</div><div class="stat-value" id="statHidden">0</div><div class="stat-note">HIDDEN GAMES</div></div>
+
+        <div class="stat"><div class="stat-label" data-ja="通報件数" data-en="REPORTS">通報件数</div><div class="stat-value">0</div><div class="stat-note">PENDING REPORTS</div></div>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="panel-head"><div><div class="panel-title" data-ja="クイックアクション" data-en="Quick Actions">クイックアクション</div><div class="panel-desc" data-ja="よく使う操作" data-en="Frequently used actions">よく使う操作</div></div></div>
+
+        <div class="quick-grid">
+
+          <button class="quick" data-goto="add"><div class="quick-icon">＋</div><strong data-ja="ゲームを追加" data-en="Add a Game">ゲームを追加</strong><small data-ja="新しいゲームを登録する" data-en="Register a new game">新しいゲームを登録する</small></button>
+
+          <button class="quick" data-goto="games"><div class="quick-icon">🎮</div><strong data-ja="ゲーム一覧" data-en="Game List">ゲーム一覧</strong><small data-ja="ゲームを確認・管理する" data-en="Manage your games">ゲームを確認・管理する</small></button>
+
+          <button class="quick" data-goto="ranking"><div class="quick-icon">🏆</div><strong data-ja="ランキング" data-en="Rankings">ランキング</strong><small data-ja="ランキング管理画面を開く" data-en="Open ranking management">ランキング管理画面を開く</small></button>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="panel-title" data-ja="最近のゲーム" data-en="Recent Games">最近のゲーム</div>
+
+        <div class="panel-desc" data-ja="登録されているゲーム" data-en="Registered games">登録されているゲーム</div>
+
+        <div id="recentGames" class="empty">まだゲームは登録されていません。</div>
+
+      </div>
+
+    </section>
+
+    <section class="page" id="page-games">
+
+      <div class="eyebrow">CONTENT / 02</div>
+
+      <h1 data-ja="ゲーム管理" data-en="Game Management">ゲーム管理</h1>
+
+      <p class="subtitle" data-ja="DOTLABに登録するゲームを管理します。" data-en="Manage games registered on DOTLAB.">DOTLABに登録するゲームを管理します。</p>
+
+      <div class="panel">
+
+        <div class="panel-head">
+
+          <div><div class="panel-title" data-ja="ゲーム一覧" data-en="All Games">ゲーム一覧</div><div class="panel-desc" data-ja="公開状態を切り替えられます（現在は画面内の仮データです）。" data-en="Change publication status (demo data only).">公開状態を切り替えられます（現在は画面内の仮データです）。</div></div>
+
+          <button class="btn btn-primary" data-goto="add">＋ <span data-ja="追加" data-en="Add">追加</span></button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead><tr><th data-ja="ゲーム" data-en="GAME">ゲーム</th><th data-ja="状態" data-en="STATUS">状態</th><th data-ja="操作" data-en="ACTIONS">操作</th></tr></thead>
+
+            <tbody id="gamesTable"></tbody>
+
+          </table>
+
+        </div>
+
+        <div id="gamesEmpty" class="empty">まだゲームはありません。</div>
+
+      </div>
+
+    </section>
+
+    <section class="page" id="page-add">
+
+      <div class="eyebrow">CONTENT / 03</div>
+
+      <h1 data-ja="ゲーム追加" data-en="Add a Game">ゲーム追加</h1>
+
+      <p class="subtitle" data-ja="DOTLABに新しいゲームを登録します。" data-en="Register a new game on DOTLAB.">DOTLABに新しいゲームを登録します。</p>
+
+      <div class="notice" data-ja="これは第1版のデモです。登録した情報はこのブラウザ内だけで一時的に管理されます。実際のDOTLABへの公開はまだ行われません。" data-en="This is a demo. Game information is temporarily stored in this browser only. It is not published to DOTLAB yet.">これは第1版のデモです。登録した情報はこのブラウザ内だけで一時的に管理されます。実際のDOTLABへの公開はまだ行われません。</div>
+
+      <div class="panel">
+
+        <div class="panel-title" data-ja="ゲーム情報" data-en="Game Information">ゲーム情報</div>
+
+        <div class="panel-desc" data-ja="必要な情報を入力してください。" data-en="Enter the required information.">必要な情報を入力してください。</div>
+
+        <form id="gameForm">
+
+          <div class="form-grid" style="margin-top:20px">
+
+            <div class="field">
+
+              <label data-ja="ゲーム名（日本語）*" data-en="Game Name (Japanese)*">ゲーム名（日本語）*</label>
+
+              <input id="gameName" required maxlength="50" placeholder="例：REFLEX FOUR">
+
+            </div>
+
+            <div class="field">
+
+              <label data-ja="ゲーム名（英語）" data-en="Game Name (English)">ゲーム名（英語）</label>
+
+              <input id="gameNameEn" maxlength="50" placeholder="Example: REFLEX FOUR">
+
+            </div>
+
+            <div class="field full">
+
+              <label data-ja="説明" data-en="Description">説明</label>
+
+              <textarea id="gameDescription" maxlength="300" placeholder="ゲームの説明を入力"></textarea>
+
+            </div>
+
+            <div class="field full">
+
+              <label data-ja="ゲームファイル名" data-en="Game File Name">ゲームファイル名</label>
+
+              <input id="gameFile" placeholder="例：reflex-four.html">
+
+              <div class="hint" data-ja="この段階ではファイルのアップロード・接続はまだできません。" data-en="File uploading and linking are not available yet.">この段階ではファイルのアップロード・接続はまだできません。</div>
+
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button class="btn btn-primary" type="submit" data-ja="ゲームを登録" data-en="Register Game">ゲームを登録</button>
+
+            <button class="btn" type="reset" data-ja="入力をクリア" data-en="Clear">入力をクリア</button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <section class="page" id="page-ranking">
+
+      <div class="eyebrow">COMMUNITY / 04</div>
+
+      <h1 data-ja="ランキング管理" data-en="Ranking Management">ランキング管理</h1>
+
+      <p class="subtitle" data-ja="各ゲームのオンラインランキングを管理する予定の画面です。" data-en="Manage online game rankings here in the future.">各ゲームのオンラインランキングを管理する予定の画面です。</p>
+
+      <div class="panel">
+
+        <div class="empty">🏆<br><br><span data-ja="ランキング機能はまだ接続されていません。" data-en="Ranking service is not connected yet.">ランキング機能はまだ接続されていません。</span></div>
+
+      </div>
+
+    </section>
+
+    <section class="page" id="page-reports">
+
+      <div class="eyebrow">COMMUNITY / 05</div>
+
+      <h1 data-ja="通報管理" data-en="Report Management">通報管理</h1>
+
+      <p class="subtitle" data-ja="ユーザーからの通報を確認する予定の画面です。" data-en="Review user reports here in the future.">ユーザーからの通報を確認する予定の画面です。</p>
+
+      <div class="panel">
+
+        <div class="empty">⚑<br><br><span data-ja="現在、通報システムはまだ接続されていません。" data-en="Report system is not connected yet.">現在、通報システムはまだ接続されていません。</span></div>
+
+      </div>
+
+    </section>
+
+    <section class="page" id="page-settings">
+
+      <div class="eyebrow">SYSTEM / 06</div>
+
+      <h1 data-ja="設定" data-en="Settings">設定</h1>
+
+      <p class="subtitle" data-ja="管理システムの基本設定です。" data-en="Basic control panel settings.">管理システムの基本設定です。</p>
+
+      <div class="panel">
+
+        <div class="panel-title" data-ja="システム情報" data-en="System Information">システム情報</div>
+
+        <p class="subtitle">DOTLAB ADMIN / VERSION 1.0</p>
+
+        <div class="notice" style="margin-top:15px" data-ja="現在はデモ版です。ログイン認証・データベース・ゲームファイル保存機能は今後実装します。" data-en="Demo version. Authentication, database and game storage will be implemented later.">現在はデモ版です。ログイン認証・データベース・ゲームファイル保存機能は今後実装します。</div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let language="ja";
+
+let games=[];
+
+const titles={
+
+ dashboard:["ダッシュボード","Dashboard"],
+
+ games:["ゲーム管理","Game Management"],
+
+ add:["ゲーム追加","Add a Game"],
+
+ ranking:["ランキング管理","Ranking Management"],
+
+ reports:["通報管理","Report Management"],
+
+ settings:["設定","Settings"]
+
+};
+
+function showToast(message){
+
+ const t=$("toast");
+
+ t.textContent=message;
+
+ t.classList.add("show");
+
+ setTimeout(()=>t.classList.remove("show"),2300);
+
+}
+
+function go(page){
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+ $("page-"+page).classList.add("active");
+
+ $("topTitle").textContent=titles[page][language==="ja"?0:1];
+
+ $("sidebar").classList.remove("open");
+
+ window.scrollTo(0,0);
+
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+
+ b.addEventListener("click",()=>go(b.dataset.page));
+
+});
+
+document.querySelectorAll("[data-goto]").forEach(b=>{
+
+ b.addEventListener("click",()=>go(b.dataset.goto));
+
+});
+
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+
+function renderGames(){
+
+ $("statGames").textContent=games.length;
+
+ $("statPublished").textContent=games.filter(g=>g.published).length;
+
+ $("statHidden").textContent=games.filter(g=>!g.published).length;
+
+ const tbody=$("gamesTable");
+
+ tbody.innerHTML="";
+
+ $("gamesEmpty").style.display=games.length?"none":"block";
+
+ $("recentGames").className=games.length?"":"empty";
+
+ if(!games.length){
+
+   $("recentGames").textContent="まだゲームは登録されていません。";
+
+   return;
+
+ }
+
+ games.forEach((g,i)=>{
+
+   const tr=document.createElement("tr");
+
+   const name=document.createElement("div");
+
+   name.className="game-name";
+
+   name.textContent=g.name;
+
+   const file=document.createElement("div");
+
+   file.className="game-file";
+
+   file.textContent=g.file||"ファイル未設定";
+
+   const info=document.createElement("td");
+
+   info.append(name,file);
+
+   const status=document.createElement("td");
+
+   const badge=document.createElement("span");
+
+   badge.className="status "+(g.published?"on":"off");
+
+   badge.textContent=g.published?"公開中":"非公開";
+
+   status.append(badge);
+
+   const actions=document.createElement("td");
+
+   const toggle=document.createElement("button");
+
+   toggle.className="btn btn-small";
+
+   toggle.textContent=g.published?"非公開にする":"公開にする";
+
+   toggle.addEventListener("click",()=>{
+
+     games[i].published=!games[i].published;
+
+     renderGames();
+
+     showToast("状態を変更しました（デモ）");
+
+   });
+
+   const del=document.createElement("button");
+
+   del.className="btn btn-small btn-danger";
+
+   del.style.marginLeft="6px";
+
+   del.textContent="削除";
+
+   del.addEventListener("click",()=>{
+
+     if(confirm("このゲーム情報を削除しますか？")){
+
+       games.splice(i,1);
+
+       renderGames();
+
+       showToast("削除しました（デモ）");
+
+     }
+
+   });
+
+   actions.append(toggle,del);
+
+   tr.append(info,status,actions);
+
+   tbody.append(tr);
+
+ });
+
+ const recent=$("recentGames");
+
+ recent.className="";
+
+ recent.innerHTML="";
+
+ games.slice(-3).reverse().forEach(g=>{
+
+   const line=document.createElement("div");
+
+   line.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #203247;font-size:12px";
+
+   const n=document.createElement("strong");
+
+   n.textContent=g.name;
+
+   const s=document.createElement("span");
+
+   s.className="status "+(g.published?"on":"off");
+
+   s.textContent=g.published?"公開中":"非公開";
+
+   line.append(n,s);
+
+   recent.append(line);
+
+ });
+
+}
+
+$("gameForm").addEventListener("submit",e=>{
+
+ e.preventDefault();
+
+ const name=$("gameName").value.trim();
+
+ if(!name)return;
+
+ games.push({
+
+   name,
+
+   nameEn:$("gameNameEn").value.trim(),
+
+   description:$("gameDescription").value.trim(),
+
+   file:$("gameFile").value.trim(),
+
+   published:false
+
+ });
+
+ $("gameForm").reset();
+
+ renderGames();
+
+ go("games");
+
+ showToast("ゲームを登録しました（デモ）");
+
+});
+
+function setLanguage(lang){
+
+ language=lang;
+
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-ja][data-en]").forEach(el=>{
+
+   el.textContent=el.dataset[lang];
+
+ });
+
+ const active=document.querySelector(".nav button.active");
+
+ const page=active?active.dataset.page:"dashboard";
+
+ $("topTitle").textContent=titles[page][lang==="ja"?0:1];
+
+}
+
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+
+renderGames();
+
+</script>
+
+</body>
+
+</html>
